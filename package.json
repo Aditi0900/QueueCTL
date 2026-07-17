@@ -1,0 +1,45 @@
+{
+  "name": "queuectl",
+  "version": "1.0.0",
+  "description": "A production-grade CLI background job queue with workers, exponential-backoff retries, and a Dead Letter Queue.",
+  "type": "module",
+  "bin": {
+    "queuectl": "./bin/queuectl.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "bash scripts/demo.sh",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\""
+  },
+  "keywords": [
+    "cli",
+    "job-queue",
+    "worker",
+    "dlq",
+    "sqlite",
+    "backoff"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "commander": "^14.0.3",
+    "picocolors": "^1.1.1",
+    "pino": "^10.3.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^26.1.1",
+    "prettier": "^3.9.5",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}
